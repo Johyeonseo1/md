@@ -1,4 +1,4 @@
-# Lab 5: CNN 특화 연산 실습 (전체 문항 수식 연산 완전 해설)
+# Lab 5: CNN 특화 연산 실습 (전체 문항 수식 연산 및 LaTeX 해설)
 
 본 해설집은 **합성곱 신경망(Convolutional Neural Network; CNN) 실습 문제**에 수록된 1번, 2번, 3번 전체 문항에 대한 **특징 맵 행렬 연산 과정, 커널 곱, 스트라이드 이동, ReLU 활성화 적용, Max Pooling 풀이**를 완벽하게 정리한 마크다운 문서입니다.
 
@@ -8,19 +8,10 @@
 * **문제:** 다음과 같은 합성곱 신경망(CNN)의 특징 맵(Feature Map) $X$와 커널 $K$가 주어졌을 때, 스트라이드(Stride) 1, ReLU 활성화 함수를 적용한 컨볼루션 연산 결과를 구하시오.
 
   **특징 맵 $X$ ($5 \times 5$):**
-  $$\begin{pmatrix}
-  6 & 1 & 6 & 6 & 9 \\
-  6 & 4 & 9 & 6 & 7 \\
-  5 & 1 & 9 & 9 & 7 \\
-  5 & 10 & 1 & 5 & 1 \\
-  8 & 4 & 3 & 6 & 4
-\end{pmatrix}$$
+  $$\begin{pmatrix} 6 & 1 & 6 & 6 & 9 \\ 6 & 4 & 9 & 6 & 7 \\ 5 & 1 & 9 & 9 & 7 \\ 5 & 10 & 1 & 5 & 1 \\ 8 & 4 & 3 & 6 & 4 \end{pmatrix}$$
 
   **커널 $K$ ($2 \times 2$):**
-  $$\begin{pmatrix}
-  -1 & 1 \\
-  1 & -1
-\end{pmatrix}$$
+  $$\begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}$$
 
 * **풀이 과정:**
   1. 출력 특징 맵의 크기 계산:
@@ -48,12 +39,9 @@
        - $(3,3): (-5 + 1 + 6 - 4) = -2 \rightarrow \max(0, -2) = \mathbf{0}$
 
 * **정답:**
-  $$\begin{pmatrix}
-  0 & 0 & 3 & 2 \\
-  2 & 0 & 0 & 3 \\
-  0 & 17 & 0 & 2 \\
-  9 & 0 & 1 & 0
-\end{pmatrix}$$
+  $$\begin{pmatrix} 0 & 0 & 3 & 2 \\ 2 & 0 & 0 & 3 \\ 0 & 17 & 0 & 2 \\ 9 & 0 & 1 & 0 \end{pmatrix}$$
+
+* **설명:** 커널 $K = \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}$은 인접 픽셀 간의 차이를 계산하여 대각선 방향 에지(Edge) 신호를 감지합니다. 원소 곱의 합이 0 이하인 위치는 ReLU 활성화 함수에 의해 0으로 억제됩니다.
 
 ---
 
@@ -62,53 +50,31 @@
 
   **2-1. 스트라이드 = 1**
   - **이미지 ($4 \times 4$):**
-    $$\begin{pmatrix}
-  0 & 3 & 2 & 1 \\
-  2 & 1 & 0 & 2 \\
-  1 & 3 & 2 & 0 \\
-  2 & 0 & 3 & 3
-\end{pmatrix}$$
+    $$\begin{pmatrix} 0 & 3 & 2 & 1 \\ 2 & 1 & 0 & 2 \\ 1 & 3 & 2 & 0 \\ 2 & 0 & 3 & 3 \end{pmatrix}$$
   - **필터 ($3 \times 3$):**
-    $$\begin{pmatrix}
-  1 & 0 & 1 \\
-  0 & 1 & 0 \\
-  1 & 0 & 1
-\end{pmatrix}$$
+    $$\begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$$
 
 * **풀이 과정 (2-1):**
   1. 출력 크기: $(4 - 3 + 1) \times (4 - 3 + 1) = 2 \times 2$.
   2. 위치별 필터 연산:
-     - $(0,0): (0\cdot 1 + 3\cdot 0 + 2\cdot 1) + (2\cdot 0 + 1\cdot 1 + 0\cdot 0) + (1\cdot 1 + 3\cdot 0 + 2\cdot 1) = 2 + 1 + 3 = 6 \rightarrow \mathbf{6}$
-     - $(0,1): (3\cdot 1 + 2\cdot 0 + 1\cdot 1) + (1\cdot 0 + 0\cdot 1 + 2\cdot 0) + (3\cdot 1 + 2\cdot 0 + 0\cdot 1) = 4 + 0 + 3 = 7 \rightarrow \mathbf{7}$
-     - $(1,0): (2\cdot 1 + 1\cdot 0 + 0\cdot 1) + (1\cdot 0 + 3\cdot 1 + 2\cdot 0) + (2\cdot 1 + 0\cdot 0 + 3\cdot 1) = 2 + 3 + 5 = 10 \rightarrow \mathbf{10}$
-     - $(1,1): (1\cdot 1 + 0\cdot 0 + 2\cdot 1) + (3\cdot 0 + 2\cdot 1 + 0\cdot 0) + (0\cdot 1 + 3\cdot 0 + 3\cdot 1) = 3 + 2 + 3 = 8 \rightarrow \mathbf{8}$
+     - $(0,0): (0\cdot 1 + 3\cdot 0 + 2\cdot 1) + (2\cdot 0 + 1\cdot 1 + 0\cdot 0) + (1\cdot 1 + 3\cdot 0 + 2\cdot 1) = 2 + 1 + 3 = 6 \rightarrow \max(0, 6) = \mathbf{6}$
+     - $(0,1): (3\cdot 1 + 2\cdot 0 + 1\cdot 1) + (1\cdot 0 + 0\cdot 1 + 2\cdot 0) + (3\cdot 1 + 2\cdot 0 + 0\cdot 1) = 4 + 0 + 3 = 7 \rightarrow \max(0, 7) = \mathbf{7}$
+     - $(1,0): (2\cdot 1 + 1\cdot 0 + 0\cdot 1) + (1\cdot 0 + 3\cdot 1 + 2\cdot 0) + (2\cdot 1 + 0\cdot 0 + 3\cdot 1) = 2 + 3 + 5 = 10 \rightarrow \max(0, 10) = \mathbf{10}$
+     - $(1,1): (1\cdot 1 + 0\\cdot 0 + 2\cdot 1) + (3\cdot 0 + 2\cdot 1 + 0\cdot 0) + (0\cdot 1 + 3\cdot 0 + 3\cdot 1) = 3 + 2 + 3 = 8 \rightarrow \max(0, 8) = \mathbf{8}$
+
 * **정답 (2-1):**
-  $$\begin{pmatrix}
-  6 & 7 \\
-  10 & 8
-\end{pmatrix}$$
+  $$\begin{pmatrix} 6 & 7 \\ 10 & 8 \end{pmatrix}$$
+
+* **설명 (2-1):** 십자가 형태의 $3 \times 3$ 필터가 $4 \times 4$ 이미지 위를 스트라이드 1로 이동하며 각 $3 \times 3$ 영역의 대각선 및 중앙 픽셀의 가중합을 계산하여 특징을 강조합니다.
 
   **2-2. 스트라이드 = 2**
   - **이미지 ($7 \times 7$):**
-    $$\begin{pmatrix}
-  0 & 3 & 2 & 1 & 1 & 2 & 3 \\
-  2 & 1 & 0 & 2 & 0 & 1 & 2 \\
-  1 & 3 & 2 & 0 & 3 & 0 & 1 \\
-  2 & 0 & 3 & 0 & 3 & 2 & 1 \\
-  1 & 2 & 3 & 2 & 1 & 0 & 2 \\
-  0 & 1 & 2 & 1 & 3 & 2 & 0 \\
-  3 & 0 & 1 & 2 & 0 & 3 & 3
-\end{pmatrix}$$
+    $$\begin{pmatrix} 0 & 3 & 2 & 1 & 1 & 2 & 3 \\ 2 & 1 & 0 & 2 & 0 & 1 & 2 \\ 1 & 3 & 2 & 0 & 3 & 0 & 1 \\ 2 & 0 & 3 & 0 & 3 & 2 & 1 \\ 1 & 2 & 3 & 2 & 1 & 0 & 2 \\ 0 & 1 & 2 & 1 & 3 & 2 & 0 \\ 3 & 0 & 1 & 2 & 0 & 3 & 3 \end{pmatrix}$$
   - **필터 ($3 \times 3$):**
-    $$\begin{pmatrix}
-  2 & 0 & 1 \\
-  0 & 1 & 2 \\
-  1 & 0 & 2
-\end{pmatrix}$$
+    $$\begin{pmatrix} 2 & 0 & 1 \\ 0 & 1 & 2 \\ 1 & 0 & 2 \end{pmatrix}$$
 
 * **풀이 과정 (2-2):**
-  1. 출력 크기: $\lfloor (7 - 3)/2 
-floor + 1 = 3 \times 3$.
+  1. 출력 크기: $\lfloor (7 - 3)/2 \rfloor + 1 = 3 \times 3$.
   2. 위치별 필터 연산 (스트라이드 2로 영역 이동):
      - $(0,0): [0(2)+3(0)+2(1)] + [2(0)+1(1)+0(2)] + [1(1)+3(0)+2(2)] = 2 + 1 + 5 = \mathbf{8}$
      - $(0,2): [2(2)+1(0)+1(1)] + [0(0)+2(1)+0(2)] + [3(1)+0(0)+1(2)] = 5 + 2 + 5 = \mathbf{12}$
@@ -121,11 +87,9 @@ floor + 1 = 3 \times 3$.
      - $(4,4): [1(2)+0(0)+2(1)] + [3(0)+2(1)+0(2)] + [0(1)+3(0)+3(2)] = 4 + 2 + 6 = \mathbf{12}$
 
 * **정답 (2-2):**
-  $$\begin{pmatrix}
-  8 & 12 & 15 \\
-  17 & 18 & 16 \\
-  15 & 15 & 12
-\end{pmatrix}$$
+  $$\begin{pmatrix} 8 & 12 & 15 \\ 17 & 18 & 16 \\ 15 & 15 & 12 \end{pmatrix}$$
+
+* **설명 (2-2):** 스트라이드 $S=2$를 적용하면 커널이 2픽셀씩 스킵하며 이동하므로 서브샘플링 효과가 발생하여 $7 \times 7$ 입력이 $3 \times 3$ 특징 맵으로 다운샘플링됩니다.
 
 ---
 
@@ -133,12 +97,7 @@ floor + 1 = 3 \times 3$.
 * **문제:** 다음에 대해 최대 풀링(Max Pooling) 연산을 수행한 결과를 쓰시오. 커널은 $2 \times 2$이고 스트라이드는 2이다.
 
   **이미지 ($4 \times 4$):**
-  $$\begin{pmatrix}
-  1 & 2 & 1 & 0 \\
-  0 & 1 & 2 & 3 \\
-  3 & 0 & 1 & 2 \\
-  2 & 4 & 0 & 1
-\end{pmatrix}$$
+  $$\begin{pmatrix} 1 & 2 & 1 & 0 \\ 0 & 1 & 2 & 3 \\ 3 & 0 & 1 & 2 \\ 2 & 4 & 0 & 1 \end{pmatrix}$$
 
 * **풀이 과정:**
   1. 출력 크기: $(4 - 2)/2 + 1 = 2 \times 2$.
@@ -149,7 +108,6 @@ floor + 1 = 3 \times 3$.
      - 우하단 $(2 \times 2)$: $\max(1, 2, 0, 1) = \mathbf{2}$
 
 * **정답:**
-  $$\begin{pmatrix}
-  2 & 3 \\
-  4 & 2
-\end{pmatrix}$$
+  $$\begin{pmatrix} 2 & 3 \\ 4 & 2 \end{pmatrix}$$
+
+* **설명:** 최대 풀링(Max Pooling)은 각 $2 \times 2$ 수용 영역 내의 가장 큰 픽셀값을 선택함으로써 위치 미세 변형에 대한 불변성(Invariance)을 부여하고 맵의 크기를 축소합니다.
