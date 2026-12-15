@@ -8,54 +8,52 @@
 * **문제:** 다음과 같은 합성곱 신경망(CNN)의 특징 맵(Feature Map) $X$와 커널 $K$가 주어졌을 때, 스트라이드(Stride) 1, ReLU 활성화 함수를 적용한 컨볼루션 연산 결과를 구하시오.
 
   **특징 맵 $X$ ($5 \times 5$):**
-  $$\begin{pmatrix} 6 & 1 & 6 & 6 & 9 \ 6 & 4 & 9 & 6 & 7 \ 5 & 1 & 9 & 9 & 7 \ 5 & 10 & 1 & 5 & 1 \ 8 & 4 & 3 & 6 & 4 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  6 & 1 & 6 & 6 & 9 \\
+  6 & 4 & 9 & 6 & 7 \\
+  5 & 1 & 9 & 9 & 7 \\
+  5 & 10 & 1 & 5 & 1 \\
+  8 & 4 & 3 & 6 & 4
+\end{pmatrix}$$
 
   **커널 $K$ ($2 \times 2$):**
-  $$\begin{pmatrix} -1 & 1 \ 1 & -1 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  -1 & 1 \\
+  1 & -1
+\end{pmatrix}$$
 
 * **풀이 과정:**
   1. 출력 특징 맵의 크기 계산:
      $$n_{\text{out}} = \frac{5 - 2 + 0}{1} + 1 = 4 \implies (4 \times 4 \text{ 크기})$$
   2. 각 위치 $(i, j)$에서 커널 $K$와의 원소별 곱의 합 $z_{i,j}$ 및 $\text{ReLU}(z_{i,j}) = \max(0, z_{i,j})$ 계산:
      - **행 0:**
-       - $(0,0): (-6 + 1 + 6 - 4) = -3 
-ightarrow \max(0, -3) = \mathbf{0}$
-       - $(0,1): (-1 + 6 + 4 - 9) = 0 
-ightarrow \max(0, 0) = \mathbf{0}$
-       - $(0,2): (-6 + 6 + 9 - 6) = 3 
-ightarrow \max(0, 3) = \mathbf{3}$
-       - $(0,3): (-6 + 9 + 6 - 7) = 2 
-ightarrow \max(0, 2) = \mathbf{2}$
+       - $(0,0): (-6 + 1 + 6 - 4) = -3 \rightarrow \max(0, -3) = \mathbf{0}$
+       - $(0,1): (-1 + 6 + 4 - 9) = 0 \rightarrow \max(0, 0) = \mathbf{0}$
+       - $(0,2): (-6 + 6 + 9 - 6) = 3 \rightarrow \max(0, 3) = \mathbf{3}$
+       - $(0,3): (-6 + 9 + 6 - 7) = 2 \rightarrow \max(0, 2) = \mathbf{2}$
      - **행 1:**
-       - $(1,0): (-6 + 4 + 5 - 1) = 2 
-ightarrow \max(0, 2) = \mathbf{2}$
-       - $(1,1): (-4 + 9 + 1 - 9) = -3 
-ightarrow \max(0, -3) = \mathbf{0}$
-       - $(1,2): (-9 + 6 + 9 - 9) = -3 
-ightarrow \max(0, -3) = \mathbf{0}$
-       - $(1,3): (-6 + 7 + 9 - 7) = 3 
-ightarrow \max(0, 3) = \mathbf{3}$
+       - $(1,0): (-6 + 4 + 5 - 1) = 2 \rightarrow \max(0, 2) = \mathbf{2}$
+       - $(1,1): (-4 + 9 + 1 - 9) = -3 \rightarrow \max(0, -3) = \mathbf{0}$
+       - $(1,2): (-9 + 6 + 9 - 9) = -3 \rightarrow \max(0, -3) = \mathbf{0}$
+       - $(1,3): (-6 + 7 + 9 - 7) = 3 \rightarrow \max(0, 3) = \mathbf{3}$
      - **행 2:**
-       - $(2,0): (-5 + 1 + 5 - 10) = -9 
-ightarrow \max(0, -9) = \mathbf{0}$
-       - $(2,1): (-1 + 9 + 10 - 1) = 17 
-ightarrow \max(0, 17) = \mathbf{17}$
-       - $(2,2): (-9 + 9 + 1 - 5) = -4 
-ightarrow \max(0, -4) = \mathbf{0}$
-       - $(2,3): (-9 + 7 + 5 - 1) = 2 
-ightarrow \max(0, 2) = \mathbf{2}$
+       - $(2,0): (-5 + 1 + 5 - 10) = -9 \rightarrow \max(0, -9) = \mathbf{0}$
+       - $(2,1): (-1 + 9 + 10 - 1) = 17 \rightarrow \max(0, 17) = \mathbf{17}$
+       - $(2,2): (-9 + 9 + 1 - 5) = -4 \rightarrow \max(0, -4) = \mathbf{0}$
+       - $(2,3): (-9 + 7 + 5 - 1) = 2 \rightarrow \max(0, 2) = \mathbf{2}$
      - **행 3:**
-       - $(3,0): (-5 + 10 + 8 - 4) = 9 
-ightarrow \max(0, 9) = \mathbf{9}$
-       - $(3,1): (-10 + 1 + 4 - 3) = -8 
-ightarrow \max(0, -8) = \mathbf{0}$
-       - $(3,2): (-1 + 5 + 3 - 6) = 1 
-ightarrow \max(0, 1) = \mathbf{1}$
-       - $(3,3): (-5 + 1 + 6 - 4) = -2 
-ightarrow \max(0, -2) = \mathbf{0}$
+       - $(3,0): (-5 + 10 + 8 - 4) = 9 \rightarrow \max(0, 9) = \mathbf{9}$
+       - $(3,1): (-10 + 1 + 4 - 3) = -8 \rightarrow \max(0, -8) = \mathbf{0}$
+       - $(3,2): (-1 + 5 + 3 - 6) = 1 \rightarrow \max(0, 1) = \mathbf{1}$
+       - $(3,3): (-5 + 1 + 6 - 4) = -2 \rightarrow \max(0, -2) = \mathbf{0}$
 
 * **정답:**
-  $$\begin{pmatrix} 0 & 0 & 3 & 2 \ 2 & 0 & 0 & 3 \ 0 & 17 & 0 & 2 \ 9 & 0 & 1 & 0 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  0 & 0 & 3 & 2 \\
+  2 & 0 & 0 & 3 \\
+  0 & 17 & 0 & 2 \\
+  9 & 0 & 1 & 0
+\end{pmatrix}$$
 
 ---
 
@@ -64,29 +62,49 @@ ightarrow \max(0, -2) = \mathbf{0}$
 
   **2-1. 스트라이드 = 1**
   - **이미지 ($4 \times 4$):**
-    $$\begin{pmatrix} 0 & 3 & 2 & 1 \ 2 & 1 & 0 & 2 \ 1 & 3 & 2 & 0 \ 2 & 0 & 3 & 3 \end{pmatrix}$$
+    $$\begin{pmatrix}
+  0 & 3 & 2 & 1 \\
+  2 & 1 & 0 & 2 \\
+  1 & 3 & 2 & 0 \\
+  2 & 0 & 3 & 3
+\end{pmatrix}$$
   - **필터 ($3 \times 3$):**
-    $$\begin{pmatrix} 1 & 0 & 1 \ 0 & 1 & 0 \ 1 & 0 & 1 \end{pmatrix}$$
+    $$\begin{pmatrix}
+  1 & 0 & 1 \\
+  0 & 1 & 0 \\
+  1 & 0 & 1
+\end{pmatrix}$$
 
 * **풀이 과정 (2-1):**
   1. 출력 크기: $(4 - 3 + 1) \times (4 - 3 + 1) = 2 \times 2$.
   2. 위치별 필터 연산:
-     - $(0,0): (0\cdot 1 + 3\cdot 0 + 2\cdot 1) + (2\cdot 0 + 1\cdot 1 + 0\cdot 0) + (1\cdot 1 + 3\cdot 0 + 2\cdot 1) = 2 + 1 + 3 = 6 
-ightarrow \mathbf{6}$
-     - $(0,1): (3\cdot 1 + 2\cdot 0 + 1\cdot 1) + (1\cdot 0 + 0\cdot 1 + 2\cdot 0) + (3\cdot 1 + 2\cdot 0 + 0\cdot 1) = 4 + 0 + 3 = 7 
-ightarrow \mathbf{7}$
-     - $(1,0): (2\cdot 1 + 1\cdot 0 + 0\cdot 1) + (1\cdot 0 + 3\cdot 1 + 2\cdot 0) + (2\cdot 1 + 0\cdot 0 + 3\cdot 1) = 2 + 3 + 5 = 10 
-ightarrow \mathbf{10}$
-     - $(1,1): (1\cdot 1 + 0\cdot 0 + 2\cdot 1) + (3\cdot 0 + 2\cdot 1 + 0\cdot 0) + (0\cdot 1 + 3\cdot 0 + 3\cdot 1) = 3 + 2 + 3 = 8 
-ightarrow \mathbf{8}$
+     - $(0,0): (0\cdot 1 + 3\cdot 0 + 2\cdot 1) + (2\cdot 0 + 1\cdot 1 + 0\cdot 0) + (1\cdot 1 + 3\cdot 0 + 2\cdot 1) = 2 + 1 + 3 = 6 \rightarrow \mathbf{6}$
+     - $(0,1): (3\cdot 1 + 2\cdot 0 + 1\cdot 1) + (1\cdot 0 + 0\cdot 1 + 2\cdot 0) + (3\cdot 1 + 2\cdot 0 + 0\cdot 1) = 4 + 0 + 3 = 7 \rightarrow \mathbf{7}$
+     - $(1,0): (2\cdot 1 + 1\cdot 0 + 0\cdot 1) + (1\cdot 0 + 3\cdot 1 + 2\cdot 0) + (2\cdot 1 + 0\cdot 0 + 3\cdot 1) = 2 + 3 + 5 = 10 \rightarrow \mathbf{10}$
+     - $(1,1): (1\cdot 1 + 0\cdot 0 + 2\cdot 1) + (3\cdot 0 + 2\cdot 1 + 0\cdot 0) + (0\cdot 1 + 3\cdot 0 + 3\cdot 1) = 3 + 2 + 3 = 8 \rightarrow \mathbf{8}$
 * **정답 (2-1):**
-  $$\begin{pmatrix} 6 & 7 \ 10 & 8 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  6 & 7 \\
+  10 & 8
+\end{pmatrix}$$
 
   **2-2. 스트라이드 = 2**
   - **이미지 ($7 \times 7$):**
-    $$\begin{pmatrix} 0 & 3 & 2 & 1 & 1 & 2 & 3 \ 2 & 1 & 0 & 2 & 0 & 1 & 2 \ 1 & 3 & 2 & 0 & 3 & 0 & 1 \ 2 & 0 & 3 & 0 & 3 & 2 & 1 \ 1 & 2 & 3 & 2 & 1 & 0 & 2 \ 0 & 1 & 2 & 1 & 3 & 2 & 0 \ 3 & 0 & 1 & 2 & 0 & 3 & 3 \end{pmatrix}$$
+    $$\begin{pmatrix}
+  0 & 3 & 2 & 1 & 1 & 2 & 3 \\
+  2 & 1 & 0 & 2 & 0 & 1 & 2 \\
+  1 & 3 & 2 & 0 & 3 & 0 & 1 \\
+  2 & 0 & 3 & 0 & 3 & 2 & 1 \\
+  1 & 2 & 3 & 2 & 1 & 0 & 2 \\
+  0 & 1 & 2 & 1 & 3 & 2 & 0 \\
+  3 & 0 & 1 & 2 & 0 & 3 & 3
+\end{pmatrix}$$
   - **필터 ($3 \times 3$):**
-    $$\begin{pmatrix} 2 & 0 & 1 \ 0 & 1 & 2 \ 1 & 0 & 2 \end{pmatrix}$$
+    $$\begin{pmatrix}
+  2 & 0 & 1 \\
+  0 & 1 & 2 \\
+  1 & 0 & 2
+\end{pmatrix}$$
 
 * **풀이 과정 (2-2):**
   1. 출력 크기: $\lfloor (7 - 3)/2 
@@ -103,7 +121,11 @@ floor + 1 = 3 \times 3$.
      - $(4,4): [1(2)+0(0)+2(1)] + [3(0)+2(1)+0(2)] + [0(1)+3(0)+3(2)] = 4 + 2 + 6 = \mathbf{12}$
 
 * **정답 (2-2):**
-  $$\begin{pmatrix} 8 & 12 & 15 \ 17 & 18 & 16 \ 15 & 15 & 12 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  8 & 12 & 15 \\
+  17 & 18 & 16 \\
+  15 & 15 & 12
+\end{pmatrix}$$
 
 ---
 
@@ -111,7 +133,12 @@ floor + 1 = 3 \times 3$.
 * **문제:** 다음에 대해 최대 풀링(Max Pooling) 연산을 수행한 결과를 쓰시오. 커널은 $2 \times 2$이고 스트라이드는 2이다.
 
   **이미지 ($4 \times 4$):**
-  $$\begin{pmatrix} 1 & 2 & 1 & 0 \ 0 & 1 & 2 & 3 \ 3 & 0 & 1 & 2 \ 2 & 4 & 0 & 1 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  1 & 2 & 1 & 0 \\
+  0 & 1 & 2 & 3 \\
+  3 & 0 & 1 & 2 \\
+  2 & 4 & 0 & 1
+\end{pmatrix}$$
 
 * **풀이 과정:**
   1. 출력 크기: $(4 - 2)/2 + 1 = 2 \times 2$.
@@ -122,4 +149,7 @@ floor + 1 = 3 \times 3$.
      - 우하단 $(2 \times 2)$: $\max(1, 2, 0, 1) = \mathbf{2}$
 
 * **정답:**
-  $$\begin{pmatrix} 2 & 3 \ 4 & 2 \end{pmatrix}$$
+  $$\begin{pmatrix}
+  2 & 3 \\
+  4 & 2
+\end{pmatrix}$$
